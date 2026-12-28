@@ -1,6 +1,6 @@
 # Danh Game Hub
 
-Thư viện game của Danh164, chứa 5 liên kết game và bộ lọc tìm kiếm.
+Thư viện game của Danh164, chứa 6 liên kết game và bộ lọc tìm kiếm.
 
 ## Chạy local
 Mở `index.html` trong trình duyệt.

@@ -101,8 +101,8 @@
 .game .body{padding:16px;gap:7px}
 .body h3{font-size:19px;min-height:0}
 .domain{min-height:38px}
-@media(min-width:1200px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:1550px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.hero{height:clamp(345px,21vw,430px)}}
+
+@media(min-width:1550px){.hero{height:clamp(345px,21vw,430px)}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{height:335px}.hero-content{padding:20px 20px 18px;gap:0 12px}.slider-controls{gap:3px}.slide-dot{width:21px}.slider-arrow,.slider-pause{width:36px;height:36px;flex-basis:36px}}
 @media(max-width:760px){
 .main{width:100%;margin:0;padding-left:20px;padding-right:20px}
@@ -127,7 +127,9 @@
 
 /* Feather the foreground into its full-bleed backdrop, without cropping it. */
 @media(min-width:761px){.hero-media-link img{inset:0;margin:auto;width:auto;height:100%;max-width:100%;mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%)}}
-@media(min-width:1280px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}}
+@media(min-width:1280px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:1750px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:420px){.slide-dot{width:clamp(18px,6vw,25px)}}
 @media(min-width:1280px) and (max-width:1549px){.game .body{padding:12px;gap:5px}.body h3{font-size:16px;min-height:40px}.domain{min-height:38px;font-size:12px}.card-actions{gap:6px;padding-top:7px}.card-actions .play{font-size:13px;gap:5px}.card-actions .favorite{width:40px;flex-basis:40px}}
 .logo{background:transparent;overflow:hidden}.logo img{display:block;width:100%;height:100%;object-fit:contain}</style>
 </head>
@@ -160,12 +162,12 @@
     </div>
     <div class="hero-media" id="hero-media">
       <a class="hero-media-link" id="slide-media-link" data-launch="that-son-ky" href="https://that-son-ky.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Chơi Thất Sơn Kỳ (mở tab mới)"><img id="slide-image" src="assets/covers/that-son-ky.webp" alt="" width="1200" height="675" draggable="false" fetchpriority="high"><span class="media-play" aria-hidden="true"><span class="play-triangle"></span>Chơi ngay</span></a>
-      <span class="slide-index" id="slide-index" aria-hidden="true">1 / 5</span>
+      <span class="slide-index" id="slide-index" aria-hidden="true">1 / 6</span>
     </div>
   </section>
   <nav class="tabs-mobile" aria-label="Thư viện trên điện thoại"><button data-filter="all" aria-pressed="true">Tất cả</button><button data-filter="favorites" aria-pressed="false">Yêu thích</button><button data-filter="recent" aria-pressed="false">Chơi gần đây</button></nav>
   <section aria-labelledby="library-title">
-    <div class="section-head"><div class="heading"><h2 id="library-title">Tất cả game</h2><p id="count" aria-live="polite">5 game</p></div><label class="sort"><span>Sắp xếp</span><select id="sort" aria-label="Sắp xếp game"><option value="default">Mặc định</option><option value="name">Tên A–Z</option><option value="recent">Chơi gần đây</option></select></label></div>
+    <div class="section-head"><div class="heading"><h2 id="library-title">Tất cả game</h2><p id="count" aria-live="polite">6 game</p></div><label class="sort"><span>Sắp xếp</span><select id="sort" aria-label="Sắp xếp game"><option value="default">Mặc định</option><option value="name">Tên A–Z</option><option value="recent">Chơi gần đây</option></select></label></div>
     <div class="grid" id="games"></div><div class="empty" id="empty" hidden><strong id="empty-title"></strong><span id="empty-text"></span></div>
   </section>
   <footer class="footer"><span>Danh Game Shelf · Danh164</span><span>Game mở trong tab mới.</span></footer>
@@ -176,7 +178,8 @@ const games=[
  {id:'card',title:'Card',category:'Đánh bài',description:'Đánh bài, Bầu cua cá cọp, Tài xỉu',key:'card casino technews danh bai bau cua ca cop tai xiu poker tien len xi dach',url:'https://card-mu-amber.vercel.app',background:'linear-gradient(130deg,#42295f,#9164b2)'},
  {id:'minigame',title:'Minigame',category:'Arcade',description:'Caro, Sudoku, 2048, Rắn săn mồi',key:'mini game arcade nexus sudoku caro 2048 ran san moi',url:'https://minigame-eosin.vercel.app',background:'linear-gradient(130deg,#275e51,#b08136)'},
  {id:'among-us',title:'Ai Là Nội Gián?',category:'Tìm nội gián',description:'Suy luận và tìm kẻ giả mạo',key:'among us ai la noi gian tim noi gian suy luan',url:'https://among-us-one-azure.vercel.app',background:'linear-gradient(130deg,#352746,#7d4249)'},
- {id:'racing-danhnt24',title:'Racing DanhNT24',category:'Đua xe',description:'SPEED 24 · Đua xe tốc độ',key:'racing speed24 dua xe',url:'https://racing-danhnt24.vercel.app',background:'linear-gradient(130deg,#24486b,#2779a5)'}
+ {id:'racing-danhnt24',title:'Racing DanhNT24',category:'Đua xe',description:'SPEED 24 · Đua xe tốc độ',key:'racing speed24 dua xe',url:'https://racing-danhnt24.vercel.app',background:'linear-gradient(130deg,#24486b,#2779a5)'},
+ {id:'bao-quyen',title:'Bão Quyền 3D',category:'Đối kháng',description:'Đấu võ 3D 1v1 · Hóa hình, online, luyện tập',key:'bao quyen 3d dau truong 1v1 doi khang vo thuat fighting online luyen tap di ai',url:'https://bao-quyen-dau-truong-1v1.danh-nguy-n-2763.chatgpt.site/',background:'linear-gradient(130deg,#06438a,#b32732)'}
 ];
 const $=s=>document.querySelector(s);
 function read(key,fallback){try{const val=JSON.parse(localStorage.getItem(key));return val??fallback}catch{return fallback}}
