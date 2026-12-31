@@ -253,6 +253,27 @@
  .genre-sticky .genre-tabs{gap:5px}
  .genre-sticky .genre-tab{padding-inline:9px}
 }
+
+/* Integrated game player — preserve the library while the game is open. */
+html.game-playing,body.game-playing{overflow:hidden;overscroll-behavior:none}
+.game-player{position:fixed;inset:0;z-index:1000;width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#080a10;min-width:0}
+.game-player:fullscreen{width:100%;height:100%;background:#080a10}
+.player-toolbar{display:flex;align-items:center;gap:12px;flex:0 0 auto;min-width:0;min-height:64px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid #ffffff17;background:#111520}
+.player-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;min-height:42px;padding:0 13px;border:1px solid #ffffff1c;border-radius:10px;color:#dce2ec;background:#1d2430;font-size:13px;font-weight:700;white-space:nowrap}
+.player-btn:hover{background:#2a3443;color:#fff}.player-btn svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.player-back{background:#9bfa9f16;color:var(--accent);border-color:#9bfa9f38}.player-back:hover{color:#101e14;background:var(--accent)}
+.player-identity{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.player-thumb{width:48px;height:34px;border-radius:7px;object-fit:cover;background:#202735;flex:none}.player-name{font-size:15px;font-weight:750;line-height:1.25;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.player-meta{min-width:0}.player-category{color:var(--muted);font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.player-stage{position:relative;flex:1;min-height:0;margin:0;padding:0 max(0px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(0px,env(safe-area-inset-left));display:flex;background:#080a10}
+.player-stage iframe{display:block;width:100%;height:100%;min-height:0;flex:1;min-width:0;border:0;background:#080a10}
+.player-loading{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#080a10;color:#c3ccda;font-size:13px;pointer-events:none}
+.player-spinner{width:36px;height:36px;border:3px solid #ffffff20;border-top-color:var(--accent);border-radius:50%;animation:player-spin .8s linear infinite}
+@keyframes player-spin{to{transform:rotate(360deg)}}
+.player-notice{flex:none;background:#201e15;color:#f5da9d;padding:7px 12px;text-align:center;font-size:12px;line-height:1.4}
+.game-player.is-immersive .player-toolbar{min-height:44px;padding-block:4px;gap:8px}.game-player.is-immersive .player-btn{min-height:36px}.game-player.is-immersive .player-thumb,.game-player.is-immersive .player-category{display:none}
+@media(max-width:760px){.player-toolbar{gap:7px;min-height:50px;padding:5px max(7px,env(safe-area-inset-right)) 5px max(7px,env(safe-area-inset-left));padding-top:max(5px,env(safe-area-inset-top))}.player-btn{min-height:40px;padding:0 9px;gap:5px;font-size:12px}.player-actions{gap:5px}.player-title-secondary,.player-thumb,.player-category{display:none}.player-name{font-size:13px}.player-identity{gap:0}.player-actions .player-btn{width:40px;padding:0}.player-actions .player-btn span{display:none}.game-player.is-immersive .player-toolbar{padding-top:max(4px,env(safe-area-inset-top))}}
+@media(max-height:450px){.player-toolbar{min-height:44px;padding-block:4px;padding-top:max(4px,env(safe-area-inset-top))}.player-btn{min-height:36px}.player-category,.player-thumb{display:none}}
+@media(prefers-reduced-motion:reduce){.player-spinner{animation:none}}
+
 </style>
 </head>
 <body>
@@ -293,8 +314,21 @@
     <div class="genre-sticky"><div class="genre-tabs" id="genre-tabs" role="group" aria-label="Lọc theo thể loại"></div></div>
     <div class="grid" id="games"></div><div class="empty" id="empty" hidden><strong id="empty-title"></strong><span id="empty-text"></span><button type="button" id="clear-filters" class="clear-filters" hidden>Xóa bộ lọc</button></div>
   </section>
-  <footer class="footer"><span>Danh Game Shelf · Danh164</span><span>Game mở ngay trong tab hiện tại.</span></footer>
+  <footer class="footer"><span>Danh Game Shelf · Danh164</span><span>Chơi trực tiếp trong Game Shelf.</span></footer>
 </main>
+
+<section class="game-player" id="game-player" role="dialog" aria-modal="true" aria-labelledby="player-name" hidden>
+ <header class="player-toolbar">
+  <button type="button" class="player-btn player-back" id="player-back" aria-label="Quay lại thư viện"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg><span>Thư viện</span></button>
+  <div class="player-identity"><img class="player-thumb" id="player-thumb" alt="" width="48" height="34"><div class="player-meta"><strong class="player-name" id="player-name"></strong><span class="player-category" id="player-category"></span></div></div>
+  <div class="player-actions">
+   <a class="player-btn" id="player-external" target="_self" rel="noopener noreferrer" title="Mở trực tiếp nếu game không hiển thị" aria-label="Mở game trực tiếp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9m8-1v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Mở trực tiếp</span></a>
+   <button class="player-btn" type="button" id="player-fullscreen" aria-pressed="false" aria-label="Toàn màn hình" title="Toàn màn hình"><svg viewBox="0 0 24 24" aria-hidden="true" id="player-full-icon"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg><span id="player-full-label">Toàn màn hình</span></button>
+  </div>
+ </header>
+ <div class="player-notice" id="player-notice" role="status" hidden>Game tải lâu? Bạn có thể chọn Mở trực tiếp.</div>
+ <div class="player-stage" id="player-stage"><div class="player-loading" id="player-loading" role="status" hidden><div class="player-spinner" aria-hidden="true"></div><span>Đang mở game…</span></div></div>
+</section>
 <script>
 const games=[
  {id:'that-son-ky',title:'Thất Sơn Kỳ',category:'Thế giới mở',description:'Khám phá vùng Bảy Núi, An Giang',key:'that son ky that son huyen bi open world',url:'https://that-son-ky.vercel.app',background:'linear-gradient(130deg,#294b3c,#a78755)'},
@@ -373,7 +407,7 @@ function refreshPause(){
 }
 function scheduleSlide(){
  clearTimeout(slideTimer);slideTimer=null;
- if(!sliderPaused&&!sliderHover&&!sliderFocus&&!sliderTouch&&!hero.hidden&&!document.hidden&&slideGames.length>1){
+ if(!playingGame&&!sliderPaused&&!sliderHover&&!sliderFocus&&!sliderTouch&&!hero.hidden&&!document.hidden&&slideGames.length>1){
   slideTimer=setTimeout(()=>showSlide(activeSlide+1,false),SLIDE_DELAY);
  }
 }
@@ -383,7 +417,7 @@ function showSlide(index,manual){
  const g=slideGames[activeSlide], image=coverPath(g), launch=$('#slide-launch');
  slideCopy.setAttribute('aria-live',manual?'polite':'off');
  $('#slide-title').textContent=g.title;$('#slide-category').textContent=g.category;$('#slide-desc').textContent=g.description;
- [launch,slideMediaLink].forEach(link=>{link.href=g.url;link.dataset.launch=g.id;link.setAttribute('aria-label','Chơi '+g.title+'')});
+ [launch,slideMediaLink].forEach(link=>{link.href=g.url;link.dataset.launch=g.id;link.setAttribute('aria-label','Chơi '+g.title)});
  slideImage.src=image;sliderMedia.style.setProperty('--hero-image','url('+image+')');
  $('#slide-index').textContent=(activeSlide+1)+' / '+slideGames.length;
  dotButtons.forEach((b,i)=>{if(i===activeSlide)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
@@ -410,6 +444,65 @@ slideMediaLink.addEventListener('click',e=>{if(Date.now()<ignoreMediaClickUntil)
 
 document.addEventListener('visibilitychange',scheduleSlide);
 refreshPause();
+
+
+/* Keep navigation, scroll, genre and view intact while an embedded game plays. */
+const player=$('#game-player'), playerStage=$('#player-stage'), playerBack=$('#player-back'), playerFull=$('#player-fullscreen'), playerLoading=$('#player-loading'), playerNotice=$('#player-notice');
+const librarySurfaces=[$('.sidebar'),$('.main')];
+let playingGame=null, gameFrame=null, playerLoadTimer=null, previousFocus=null, libraryScroll=0, immersiveFallback=false;
+function updateFullscreen(){
+ const active=!!(document.fullscreenElement && (document.fullscreenElement===player||player.contains(document.fullscreenElement)))||immersiveFallback;
+ player.classList.toggle('is-immersive',active);
+ playerFull.setAttribute('aria-pressed',String(active));
+ const label=active?'Thoát toàn màn hình':'Toàn màn hình';
+ playerFull.setAttribute('aria-label',label);playerFull.title=label;$('#player-full-label').textContent=label;
+ $('#player-full-icon path').setAttribute('d',active?'M4 8h4V4m12 4h-4V4M8 20v-4H4m12 4v-4h4':'M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4');
+}
+async function toggleFullscreen(){
+ if(!playingGame)return;
+ if(document.fullscreenElement && (document.fullscreenElement===player||player.contains(document.fullscreenElement))){
+  try{await document.exitFullscreen()}catch{};immersiveFallback=false;
+ }else if(immersiveFallback){immersiveFallback=false}
+ else if(player.requestFullscreen && document.fullscreenEnabled!==false){
+  try{await player.requestFullscreen()}catch{if(playingGame)immersiveFallback=true}
+ }else{immersiveFallback=true}
+ updateFullscreen();
+}
+function openGame(game,origin){
+ if(!game||playingGame)return;
+ previousFocus=origin;libraryScroll=window.scrollY;
+ playingGame=game;player.hidden=false;librarySurfaces.forEach(el=>el.inert=true);
+ document.documentElement.classList.add('game-playing');document.body.classList.add('game-playing');
+ $('#player-name').textContent=game.title;$('#player-category').textContent=game.category;$('#player-thumb').src=coverPath(game);
+ $('#player-external').href=game.url;
+ playerNotice.hidden=true;playerLoading.hidden=false;
+ const frame=document.createElement('iframe');gameFrame=frame;frame.title=game.title;frame.setAttribute('allow','autoplay; fullscreen; gamepad');frame.setAttribute('allowfullscreen','');frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+ frame.addEventListener('load',()=>{if(gameFrame!==frame)return;clearTimeout(playerLoadTimer);playerLoading.hidden=true});
+ frame.addEventListener('error',()=>{if(gameFrame!==frame)return;clearTimeout(playerLoadTimer);playerLoading.hidden=true;playerNotice.hidden=false});
+ playerLoadTimer=setTimeout(()=>{if(gameFrame!==frame)return;playerLoading.hidden=true;playerNotice.hidden=false},12000);
+ frame.src=game.url;playerStage.prepend(frame);
+ playerBack.focus();scheduleSlide();
+}
+function closeGame(){
+ if(!playingGame)return;
+ clearTimeout(playerLoadTimer);playerLoadTimer=null;
+ if(document.fullscreenElement && (document.fullscreenElement===player||player.contains(document.fullscreenElement)) && document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+ if(gameFrame){gameFrame.remove();gameFrame=null} // stop audio and gameplay on return
+ playingGame=null;immersiveFallback=false;
+ player.hidden=true;playerLoading.hidden=true;playerNotice.hidden=true;
+ document.documentElement.classList.remove('game-playing');document.body.classList.remove('game-playing');
+ librarySurfaces.forEach(el=>el.inert=false);updateFullscreen();
+ window.scrollTo(0,libraryScroll);
+ const target=previousFocus&&previousFocus.isConnected?previousFocus:$('#search');previousFocus=null;
+ if(target)target.focus({preventScroll:true});
+ scheduleSlide();
+}
+playerBack.addEventListener('click',closeGame);
+playerFull.addEventListener('click',toggleFullscreen);
+document.addEventListener('fullscreenchange',updateFullscreen);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&playingGame&&!document.fullscreenElement){if(immersiveFallback){immersiveFallback=false;updateFullscreen()}else closeGame()}
+});
 
 function render(){
  grid.classList.toggle('list-view',view==='list');
@@ -450,7 +543,7 @@ document.addEventListener('click',e=>{
  const fav=e.target.closest('[data-favorite]');
  if(fav){const id=fav.dataset.favorite;if(favorites.has(id))favorites.delete(id);else favorites.add(id);save('game-shelf-favorites',[...favorites]);render();const next=document.querySelector('[data-favorite="'+id+'"]');if(next)next.focus();return}
  const launch=e.target.closest('[data-launch]');
- if(launch){recent[launch.dataset.launch]=Date.now();save('game-shelf-recent',recent);if(filter==='recent'||$('#sort').value==='recent')requestAnimationFrame(render)}
+ if(launch){const game=games.find(g=>g.id===launch.dataset.launch);if(!game)return;recent[game.id]=Date.now();save('game-shelf-recent',recent);if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;e.preventDefault();openGame(game,launch);if(filter==='recent'||$('#sort').value==='recent')requestAnimationFrame(render)}
 });
 $('#search').addEventListener('input',render);$('#sort').addEventListener('change',render);
 $('#clear-filters').addEventListener('click',()=>{genre='all';$('#search').value='';render();genreTabs.scrollLeft=0;genreButtons[0].button.focus()});
