@@ -274,6 +274,25 @@ html.game-playing,body.game-playing{overflow:hidden;overscroll-behavior:none}
 @media(max-height:450px){.player-toolbar{min-height:44px;padding-block:4px;padding-top:max(4px,env(safe-area-inset-top))}.player-btn{min-height:36px}.player-category,.player-thumb{display:none}}
 @media(prefers-reduced-motion:reduce){.player-spinner{animation:none}}
 
+
+/* Immersive mode uses the full viewport; only two compact controls float above the game. */
+.game-player.is-immersive .player-toolbar{position:absolute;z-index:5;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;min-height:0;padding:0;gap:6px;border:0;background:none;pointer-events:none}
+.game-player.is-immersive .player-identity,.game-player.is-immersive #player-external,.game-player.is-immersive .player-notice{display:none}
+.game-player.is-immersive .player-actions{display:contents}
+.game-player.is-immersive .player-btn{pointer-events:auto;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:#10151bd9;border:1px solid #ffffff35;box-shadow:0 3px 12px #0005;color:#e9eef7;backdrop-filter:blur(8px)}
+.game-player.is-immersive .player-btn:hover,.game-player.is-immersive .player-btn:focus-visible{background:#273342;color:white}
+.game-player.is-immersive .player-back{color:var(--accent);border-color:#9bfa9f55}
+.game-player.is-immersive .player-btn span{display:none}
+.game-player.is-immersive .player-btn svg{width:21px;height:21px}
+.game-player.is-immersive .player-stage{padding:0}
+@media(max-width:760px){.game-player.is-immersive .player-toolbar{top:max(5px,env(safe-area-inset-top));gap:5px}.game-player.is-immersive .player-btn{width:44px;height:44px;min-height:44px}}
+/* Keep the larger 13-game carousel navigable without overflowing small screens. */
+.slide-dots{flex:0 1 auto;min-width:0}
+.slide-dot{flex:0 1 22px;min-width:9px;width:22px}
+.slide-dot:before{max-width:100%}
+@media(max-width:760px){.slide-dot{flex-basis:17px;min-width:9px;width:17px}.slide-dot:before{width:5px}.slide-dot[aria-current=true]:before{width:11px}}
+@media(max-width:420px){.slide-dot{flex-basis:13px;width:13px}.slider-controls{gap:3px}}
+
 </style>
 </head>
 <body>
@@ -305,12 +324,12 @@ html.game-playing,body.game-playing{overflow:hidden;overscroll-behavior:none}
     </div>
     <div class="hero-media" id="hero-media">
       <a class="hero-media-link" id="slide-media-link" data-launch="that-son-ky" href="https://that-son-ky.vercel.app" target="_self" rel="noopener noreferrer" aria-label="Chơi Thất Sơn Kỳ"><img id="slide-image" src="assets/covers/that-son-ky.webp" alt="" width="1200" height="675" draggable="false" fetchpriority="high"><span class="media-play" aria-hidden="true"><span class="play-triangle"></span>Chơi ngay</span></a>
-      <span class="slide-index" id="slide-index" aria-hidden="true">1 / 9</span>
+      <span class="slide-index" id="slide-index" aria-hidden="true">1 / 13</span>
     </div>
   </section>
   <nav class="tabs-mobile" aria-label="Thư viện trên điện thoại"><button data-filter="all" aria-pressed="true">Tất cả</button><button data-filter="favorites" aria-pressed="false">Yêu thích</button><button data-filter="recent" aria-pressed="false">Chơi gần đây</button></nav>
   <section aria-labelledby="library-title">
-    <div class="section-head"><div class="heading"><h2 id="library-title">Tất cả game</h2><p id="count" aria-live="polite">9 game</p></div><div class="library-tools"><div class="view-switch" role="group" aria-label="Kiểu hiển thị"><button type="button" data-view="grid" aria-label="Dạng thẻ" title="Dạng thẻ" aria-pressed="true"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Thẻ</span></button><button type="button" data-view="list" aria-label="Dạng danh sách" title="Dạng danh sách" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg><span>Danh sách</span></button></div><label class="sort"><span>Sắp xếp</span><select id="sort" aria-label="Sắp xếp game"><option value="default">Mặc định</option><option value="name">Tên A–Z</option><option value="recent">Chơi gần đây</option></select></label></div></div>
+    <div class="section-head"><div class="heading"><h2 id="library-title">Tất cả game</h2><p id="count" aria-live="polite">13 game</p></div><div class="library-tools"><div class="view-switch" role="group" aria-label="Kiểu hiển thị"><button type="button" data-view="grid" aria-label="Dạng thẻ" title="Dạng thẻ" aria-pressed="true"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Thẻ</span></button><button type="button" data-view="list" aria-label="Dạng danh sách" title="Dạng danh sách" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg><span>Danh sách</span></button></div><label class="sort"><span>Sắp xếp</span><select id="sort" aria-label="Sắp xếp game"><option value="default">Mặc định</option><option value="name">Tên A–Z</option><option value="recent">Chơi gần đây</option></select></label></div></div>
     <div class="genre-sticky"><div class="genre-tabs" id="genre-tabs" role="group" aria-label="Lọc theo thể loại"></div></div>
     <div class="grid" id="games"></div><div class="empty" id="empty" hidden><strong id="empty-title"></strong><span id="empty-text"></span><button type="button" id="clear-filters" class="clear-filters" hidden>Xóa bộ lọc</button></div>
   </section>
@@ -319,7 +338,7 @@ html.game-playing,body.game-playing{overflow:hidden;overscroll-behavior:none}
 
 <section class="game-player" id="game-player" role="dialog" aria-modal="true" aria-labelledby="player-name" hidden>
  <header class="player-toolbar">
-  <button type="button" class="player-btn player-back" id="player-back" aria-label="Quay lại thư viện"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg><span>Thư viện</span></button>
+  <button type="button" class="player-btn player-back" id="player-back" aria-label="Quay lại thư viện" title="Quay lại thư viện"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg><span>Thư viện</span></button>
   <div class="player-identity"><img class="player-thumb" id="player-thumb" alt="" width="48" height="34"><div class="player-meta"><strong class="player-name" id="player-name"></strong><span class="player-category" id="player-category"></span></div></div>
   <div class="player-actions">
    <a class="player-btn" id="player-external" target="_self" rel="noopener noreferrer" title="Mở trực tiếp nếu game không hiển thị" aria-label="Mở game trực tiếp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9m8-1v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Mở trực tiếp</span></a>
@@ -339,7 +358,11 @@ const games=[
  {id:'bao-quyen',title:'Bão Quyền 3D',category:'Đối kháng',description:'Đấu võ 3D 1v1 · Hóa hình, online, luyện tập',key:'bao quyen 3d dau truong 1v1 doi khang vo thuat fighting online luyen tap di ai',url:'https://bao-quyen-dau-truong-1v1.danh-nguy-n-2763.chatgpt.site/',background:'linear-gradient(130deg,#06438a,#b32732)'},
  {id:'uno-fo',title:'Uno FO',category:'Board game',description:'Ghép màu, nối số · 2–10 người',key:'uno fo board game uno',url:'https://uno-sand-eta.vercel.app/?game=uno',background:'linear-gradient(130deg,#3e246a,#d75b38)'},
  {id:'meo-no',title:'Mèo Nổ',category:'Board game',description:'Tránh bom, dùng bài chiến thuật · 2–10 người',key:'meo no cats exploding cats board game',url:'https://uno-sand-eta.vercel.app/?game=cats',background:'linear-gradient(130deg,#834524,#d49445)'},
- {id:'ma-soi',title:'Ma Sói',category:'Board game',description:'Tìm sói, bảo vệ dân làng · 5–10 người',key:'ma soi werewolves wolves board game suy luan',url:'https://uno-sand-eta.vercel.app/?game=wolves',background:'linear-gradient(130deg,#142a4a,#6b4a92)'}
+ {id:'ma-soi',title:'Ma Sói',category:'Board game',description:'Tìm sói, bảo vệ dân làng · 5–10 người',key:'ma soi werewolves wolves board game suy luan',url:'https://uno-sand-eta.vercel.app/?game=wolves',background:'linear-gradient(130deg,#142a4a,#6b4a92)'},
+ {id:'board-spy',title:'Ai Là Nội Gián? (Board Game)',category:'Board game',description:'Mô tả từ bí mật, tìm nội gián · 3–10 người',key:'ai la noi gian board game spy suy luan',url:'https://uno-sand-eta.vercel.app/?game=spy',background:'linear-gradient(130deg,#192b4b,#684a90)'},
+ {id:'ve-hinh-doan-chu',title:'Vẽ Hình Đoán Chữ',category:'Board game',description:'Vẽ tranh, đua đoán trong 60 giây · 2–10 người',key:'ve hinh doan chu paint drawing party game',url:'https://uno-sand-eta.vercel.app/?game=paint',background:'linear-gradient(130deg,#17646e,#d4814b)'},
+ {id:'co-ca-ngua',title:'Cờ Cá Ngựa',category:'Board game',description:'Tung xúc xắc, đá ngựa, đua về đích · 2–4 người',key:'co ca ngua horse ludo board game',url:'https://uno-sand-eta.vercel.app/?game=horse',background:'linear-gradient(130deg,#21665e,#c99b37)'},
+ {id:'co-ti-phu',title:'Cờ Tỉ Phú',category:'Board game',description:'Đầu tư, mua đất và thu tiền thuê · 2–8 người',key:'co ti phu ty phu city board game',url:'https://uno-sand-eta.vercel.app/?game=city',background:'linear-gradient(130deg,#163d61,#a88735)'}
 ];
 const $=s=>document.querySelector(s);
 function read(key,fallback){try{const val=JSON.parse(localStorage.getItem(key));return val??fallback}catch{return fallback}}
