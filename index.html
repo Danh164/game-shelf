@@ -274,7 +274,7 @@
         <h1 id="slide-title">Thất Sơn Kỳ</h1>
         <p id="slide-desc">Khám phá vùng Bảy Núi, An Giang</p>
       </div>
-      <div class="slide-action"><a class="launch" id="slide-launch" data-launch="that-son-ky" href="https://that-son-ky.vercel.app" target="_blank" rel="noopener noreferrer"><span class="play-triangle" aria-hidden="true"></span>Chơi ngay</a></div>
+      <div class="slide-action"><a class="launch" id="slide-launch" data-launch="that-son-ky" href="https://that-son-ky.vercel.app" target="_self" rel="noopener noreferrer"><span class="play-triangle" aria-hidden="true"></span>Chơi ngay</a></div>
       <div class="slider-controls">
         <button type="button" class="slider-arrow slider-prev" id="slider-prev" aria-label="Game trước"><span aria-hidden="true">‹</span></button>
         <div class="slide-dots" id="slide-dots" aria-label="Chọn game"></div>
@@ -283,7 +283,7 @@
       </div>
     </div>
     <div class="hero-media" id="hero-media">
-      <a class="hero-media-link" id="slide-media-link" data-launch="that-son-ky" href="https://that-son-ky.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Chơi Thất Sơn Kỳ (mở tab mới)"><img id="slide-image" src="assets/covers/that-son-ky.webp" alt="" width="1200" height="675" draggable="false" fetchpriority="high"><span class="media-play" aria-hidden="true"><span class="play-triangle"></span>Chơi ngay</span></a>
+      <a class="hero-media-link" id="slide-media-link" data-launch="that-son-ky" href="https://that-son-ky.vercel.app" target="_self" rel="noopener noreferrer" aria-label="Chơi Thất Sơn Kỳ"><img id="slide-image" src="assets/covers/that-son-ky.webp" alt="" width="1200" height="675" draggable="false" fetchpriority="high"><span class="media-play" aria-hidden="true"><span class="play-triangle"></span>Chơi ngay</span></a>
       <span class="slide-index" id="slide-index" aria-hidden="true">1 / 9</span>
     </div>
   </section>
@@ -293,7 +293,7 @@
     <div class="genre-sticky"><div class="genre-tabs" id="genre-tabs" role="group" aria-label="Lọc theo thể loại"></div></div>
     <div class="grid" id="games"></div><div class="empty" id="empty" hidden><strong id="empty-title"></strong><span id="empty-text"></span><button type="button" id="clear-filters" class="clear-filters" hidden>Xóa bộ lọc</button></div>
   </section>
-  <footer class="footer"><span>Danh Game Shelf · Danh164</span><span>Game mở trong tab mới.</span></footer>
+  <footer class="footer"><span>Danh Game Shelf · Danh164</span><span>Game mở ngay trong tab hiện tại.</span></footer>
 </main>
 <script>
 const games=[
@@ -383,7 +383,7 @@ function showSlide(index,manual){
  const g=slideGames[activeSlide], image=coverPath(g), launch=$('#slide-launch');
  slideCopy.setAttribute('aria-live',manual?'polite':'off');
  $('#slide-title').textContent=g.title;$('#slide-category').textContent=g.category;$('#slide-desc').textContent=g.description;
- [launch,slideMediaLink].forEach(link=>{link.href=g.url;link.dataset.launch=g.id;link.setAttribute('aria-label','Chơi '+g.title+' (mở tab mới)')});
+ [launch,slideMediaLink].forEach(link=>{link.href=g.url;link.dataset.launch=g.id;link.setAttribute('aria-label','Chơi '+g.title+'')});
  slideImage.src=image;sliderMedia.style.setProperty('--hero-image','url('+image+')');
  $('#slide-index').textContent=(activeSlide+1)+' / '+slideGames.length;
  dotButtons.forEach((b,i)=>{if(i===activeSlide)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
@@ -431,7 +431,7 @@ function render(){
  for(const g of list){
   const card=document.createElement('article');card.className='game';card.style.setProperty('--image','url(assets/covers/'+g.id+'.webp)');card.style.setProperty('--background',g.background);
   const isFav=favorites.has(g.id);
-  card.innerHTML='<div class="cover"><div class="cover-image" aria-hidden="true"></div><a class="cover-link" data-launch="'+g.id+'" href="'+g.url+'" target="_blank" rel="noopener noreferrer" aria-label="Chơi '+g.title+'"></a></div><div class="body"><span class="category">'+g.category+'</span><h3><a data-launch="'+g.id+'" href="'+g.url+'" target="_blank" rel="noopener noreferrer">'+g.title+'</a></h3><span class="domain">'+g.description+'</span><div class="card-actions"><a class="play" data-launch="'+g.id+'" href="'+g.url+'" target="_blank" rel="noopener noreferrer" aria-label="Chơi ngay '+g.title+'" title="Chơi ngay"><span class="play-triangle" aria-hidden="true"></span><span class="play-label">Chơi ngay</span></a><button class="favorite" type="button" data-favorite="'+g.id+'" aria-pressed="'+isFav+'" aria-label="'+(isFav?'Bỏ yêu thích ':'Yêu thích ')+g.title+'">'+(isFav?'♥':'♡')+'</button></div></div>';
+  card.innerHTML='<div class="cover"><div class="cover-image" aria-hidden="true"></div><a class="cover-link" data-launch="'+g.id+'" href="'+g.url+'" target="_self" rel="noopener noreferrer" aria-label="Chơi '+g.title+'"></a></div><div class="body"><span class="category">'+g.category+'</span><h3><a data-launch="'+g.id+'" href="'+g.url+'" target="_self" rel="noopener noreferrer">'+g.title+'</a></h3><span class="domain">'+g.description+'</span><div class="card-actions"><a class="play" data-launch="'+g.id+'" href="'+g.url+'" target="_self" rel="noopener noreferrer" aria-label="Chơi ngay '+g.title+'" title="Chơi ngay"><span class="play-triangle" aria-hidden="true"></span><span class="play-label">Chơi ngay</span></a><button class="favorite" type="button" data-favorite="'+g.id+'" aria-pressed="'+isFav+'" aria-label="'+(isFav?'Bỏ yêu thích ':'Yêu thích ')+g.title+'">'+(isFav?'♥':'♡')+'</button></div></div>';
   grid.append(card);
  }
  $('#empty').hidden=!!list.length;
