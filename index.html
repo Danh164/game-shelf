@@ -300,6 +300,9 @@ html.game-playing,body.game-playing{overflow:hidden;overscroll-behavior:none}
 .game-player.is-immersive .player-btn{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
 .game-player.is-immersive .player-toolbar.is-dragging .player-btn{cursor:grabbing;background:#263747ee;box-shadow:0 6px 18px #0008}
 .game-player.is-immersive .player-btn svg{pointer-events:none}
+/* During a drag, prevent cross-origin game frames from swallowing pointer events. */
+.game-player.dock-pointer-active .player-stage iframe{pointer-events:none}
+.game-player.dock-pointer-active .player-stage{touch-action:none}
 @media(max-width:760px){.game-player.is-immersive .player-toolbar{top:var(--dock-top,max(5px,env(safe-area-inset-top)));gap:5px}}
 
 </style>
@@ -512,7 +515,9 @@ function startDockDrag(e){
  suppressDockClickUntil=0;
  dockDrag={id:e.pointerId,startX:e.clientX,startY:e.clientY,offsetX:e.clientX-d.left,offsetY:e.clientY-d.top,moved:false};
  // Capture on the pressed button so touch and mouse never enter the iframe mid-drag.
- e.currentTarget.setPointerCapture(e.pointerId);
+ player.classList.add('dock-pointer-active');
+ try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}
+
 }
 function dragDock(e){
  if(!dockDrag||dockDrag.id!==e.pointerId)return;
@@ -526,13 +531,11 @@ function dragDock(e){
 function finishDockDrag(e){
  if(!dockDrag||dockDrag.id!==e.pointerId)return;
  if(dockDrag.moved){save(dockKey,dockPosition);suppressDockClickUntil=Date.now()+600}
- dockDrag=null;playerDock.classList.remove('is-dragging');
+ dockDrag=null;player.classList.remove('dock-pointer-active');playerDock.classList.remove('is-dragging');
 }
 [playerBack,playerFull].forEach(btn=>{
  btn.addEventListener('pointerdown',startDockDrag);
- btn.addEventListener('pointermove',dragDock);
- btn.addEventListener('pointerup',finishDockDrag);
- btn.addEventListener('pointercancel',finishDockDrag);
+ btn.addEventListener('dragstart',e=>{if(player.classList.contains('is-immersive'))e.preventDefault()});
  btn.addEventListener('lostpointercapture',finishDockDrag);
  btn.addEventListener('keydown',e=>{
   if(!e.altKey||!player.classList.contains('is-immersive')||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
@@ -540,6 +543,10 @@ function finishDockDrag(e){
   e.preventDefault();moveDock(r.left-b.p.left+dx,r.top-b.p.top+dy,b);save(dockKey,dockPosition);
  });
 });
+document.addEventListener('pointermove',dragDock,{capture:true,passive:false});
+document.addEventListener('pointerup',finishDockDrag,true);
+document.addEventListener('pointercancel',finishDockDrag,true);
+window.addEventListener('blur',()=>{if(dockDrag)finishDockDrag({pointerId:dockDrag.id})});
 playerDock.addEventListener('click',e=>{
  // A completed drag must never activate either close or fullscreen.
  if(e.detail!==0&&Date.now()<suppressDockClickUntil){e.preventDefault();e.stopImmediatePropagation();suppressDockClickUntil=0}
@@ -551,7 +558,7 @@ if(typeof ResizeObserver!=='undefined')new ResizeObserver(layoutDock).observe(pl
 function updateFullscreen(){
  const active=!!(document.fullscreenElement && (document.fullscreenElement===player||player.contains(document.fullscreenElement)))||immersiveFallback;
  player.classList.toggle('is-immersive',active);
- if(active)layoutDock();else{dockDrag=null;playerDock.classList.remove('is-dragging');suppressDockClickUntil=0}
+ if(active)layoutDock();else{dockDrag=null;player.classList.remove('dock-pointer-active');playerDock.classList.remove('is-dragging');suppressDockClickUntil=0}
  playerBack.title=active?'Quay lại thư viện · Kéo để di chuyển':'Quay lại thư viện';
  playerFull.setAttribute('aria-pressed',String(active));
  const label=active?'Thoát toàn màn hình':'Toàn màn hình';
