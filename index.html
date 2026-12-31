@@ -238,6 +238,21 @@
  .library-tools .sort select{max-width:105px;font-size:11px;padding-left:7px}
  .view-switch button{width:30px;flex-basis:30px}
 }
+
+/* Pin the outer bar, not the scrolling strip: horizontal gestures remain native. */
+.genre-sticky{position:sticky;top:0;z-index:4;background:var(--bg);padding:5px 0 7px;margin:0 0 12px;border-bottom:1px solid var(--line);box-shadow:0 8px 14px #0b0d1370}
+.genre-sticky .genre-tabs{margin:0;padding:3px 3px 6px}
+@media(max-width:760px){
+ .genre-sticky{margin-inline:-20px;padding:5px 20px 6px;padding-top:max(5px,env(safe-area-inset-top,0px));margin-bottom:9px;box-shadow:0 5px 12px #0b0d1399}
+ .genre-sticky .genre-tabs{gap:6px;padding:3px 2px 4px;scroll-padding-inline:2px}
+ .genre-sticky .genre-tab{min-height:40px;padding:8px 10px;gap:6px}
+ .genre-sticky .genre-count{min-width:20px;height:20px}
+}
+@media(max-width:420px){
+ .genre-sticky{margin-inline:-14px;padding-inline:14px}
+ .genre-sticky .genre-tabs{gap:5px}
+ .genre-sticky .genre-tab{padding-inline:9px}
+}
 </style>
 </head>
 <body>
@@ -275,7 +290,7 @@
   <nav class="tabs-mobile" aria-label="Thư viện trên điện thoại"><button data-filter="all" aria-pressed="true">Tất cả</button><button data-filter="favorites" aria-pressed="false">Yêu thích</button><button data-filter="recent" aria-pressed="false">Chơi gần đây</button></nav>
   <section aria-labelledby="library-title">
     <div class="section-head"><div class="heading"><h2 id="library-title">Tất cả game</h2><p id="count" aria-live="polite">9 game</p></div><div class="library-tools"><div class="view-switch" role="group" aria-label="Kiểu hiển thị"><button type="button" data-view="grid" aria-label="Dạng thẻ" title="Dạng thẻ" aria-pressed="true"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Thẻ</span></button><button type="button" data-view="list" aria-label="Dạng danh sách" title="Dạng danh sách" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg><span>Danh sách</span></button></div><label class="sort"><span>Sắp xếp</span><select id="sort" aria-label="Sắp xếp game"><option value="default">Mặc định</option><option value="name">Tên A–Z</option><option value="recent">Chơi gần đây</option></select></label></div></div>
-    <div class="genre-tabs" id="genre-tabs" role="group" aria-label="Lọc theo thể loại"></div>
+    <div class="genre-sticky"><div class="genre-tabs" id="genre-tabs" role="group" aria-label="Lọc theo thể loại"></div></div>
     <div class="grid" id="games"></div><div class="empty" id="empty" hidden><strong id="empty-title"></strong><span id="empty-text"></span><button type="button" id="clear-filters" class="clear-filters" hidden>Xóa bộ lọc</button></div>
   </section>
   <footer class="footer"><span>Danh Game Shelf · Danh164</span><span>Game mở trong tab mới.</span></footer>
@@ -390,7 +405,7 @@ function render(){
  const sort=$('#sort').value;
  if(sort==='name')list.sort((a,b)=>a.title.localeCompare(b.title,'vi'));
  else if(sort==='recent'||filter==='recent')list.sort((a,b)=>(recent[b.id]||0)-(recent[a.id]||0));
- const hideHero=filter!=='all'||genre!=='all'||!!q;
+ const hideHero=filter!=='all'||!!q;
  if(hero.hidden!==hideHero){hero.hidden=hideHero;sliderHover=false;sliderFocus=false;sliderTouch=false;scheduleSlide()}
  $('#library-title').textContent=labels[filter];
  $('#count').textContent=list.length+' game';
@@ -426,6 +441,7 @@ render();
 </script>
 </body>
 </html>
+
 
 
 

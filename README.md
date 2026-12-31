@@ -23,3 +23,6 @@ Trang có hai chế độ hiển thị thẻ và danh sách, lưu tùy chọn tr
 Bộ lọc thể loại là các tab ngang có số lượng game, tự cập nhật theo tìm kiếm, yêu thích và chơi gần đây. Trên điện thoại có thể vuốt ngang thanh tab.
 
 
+
+Thanh tab thể loại được ghim ở đầu màn hình khi cuộn danh sách; slider nổi bật vẫn hiển thị và giữ lịch chạy khi lọc theo thể loại trong thư viện tất cả game.
+
