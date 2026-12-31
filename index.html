@@ -305,6 +305,17 @@ html.game-playing,body.game-playing{overflow:hidden;overscroll-behavior:none}
 .game-player.dock-pointer-active .player-stage{touch-action:none}
 @media(max-width:760px){.game-player.is-immersive .player-toolbar{top:var(--dock-top,max(5px,env(safe-area-inset-top)));gap:5px}}
 
+
+/* Responsive device preview. Scale the actual iframe viewport instead of resizing the page. */
+#player-mobile[aria-pressed=true]{color:var(--accent);border-color:#9bfa9f60;background:#9bfa9f16}
+.game-player.is-immersive #player-mobile[aria-pressed=true]{background:#183622e8}
+.player-stage{overflow:hidden}
+.game-player.is-mobile-preview .player-stage{background:radial-gradient(ellipse at center,#202b38 0%,#10151f 52%,#080a10 100%)}
+.game-player.is-mobile-preview .player-stage iframe{position:absolute;left:50%;top:50%;width:var(--mobile-width,390px);height:var(--mobile-height,844px);max-width:none;max-height:none;flex:none;transform:translate(-50%,-50%) scale(var(--mobile-scale,1));transform-origin:center center;border-radius:11px;box-shadow:0 0 0 2px #ffffff25,0 18px 65px #0009}
+@media(max-width:760px){.player-toolbar{gap:5px}.player-actions{gap:4px}.player-actions .player-btn{width:38px;min-height:40px}.player-back{padding:0 8px}.player-name{font-size:12px}}
+@media(max-width:360px){.player-back span{display:none}.player-back{width:40px;justify-content:center}}
+.game-player.is-immersive .player-toolbar .player-btn{width:44px;height:44px;min-height:44px}
+
 </style>
 </head>
 <body>
@@ -354,6 +365,9 @@ html.game-playing,body.game-playing{overflow:hidden;overscroll-behavior:none}
   <div class="player-identity"><img class="player-thumb" id="player-thumb" alt="" width="48" height="34"><div class="player-meta"><strong class="player-name" id="player-name"></strong><span class="player-category" id="player-category"></span></div></div>
   <div class="player-actions">
    <a class="player-btn" id="player-external" target="_self" rel="noopener noreferrer" title="Mở trực tiếp nếu game không hiển thị" aria-label="Mở game trực tiếp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9m8-1v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Mở trực tiếp</span></a>
+
+   <button class="player-btn" type="button" id="player-mobile" aria-pressed="false" aria-label="Giả lập mobile" title="Giả lập mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span id="player-mobile-label">Mobile</span></button>
+   <button class="player-btn" type="button" id="player-rotate" aria-label="Xoay ngang điện thoại" title="Xoay ngang điện thoại" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="12" height="13" rx="2" transform="rotate(-90 9 14.5)"/><path d="M16 3a6 6 0 0 1 5 6m-3-3 3 3 2-3"/></svg><span id="player-rotate-label">Xoay ngang</span></button>
    <button class="player-btn" type="button" id="player-fullscreen" aria-pressed="false" aria-label="Toàn màn hình" title="Toàn màn hình"><svg viewBox="0 0 24 24" aria-hidden="true" id="player-full-icon"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg><span id="player-full-label">Toàn màn hình</span></button>
   </div>
  </header>
@@ -533,7 +547,36 @@ function finishDockDrag(e){
  if(dockDrag.moved){save(dockKey,dockPosition);suppressDockClickUntil=Date.now()+600}
  dockDrag=null;player.classList.remove('dock-pointer-active');playerDock.classList.remove('is-dragging');
 }
-[playerBack,playerFull].forEach(btn=>{
+
+const playerMobile=$('#player-mobile'),playerRotate=$('#player-rotate');
+let mobilePreview=false,mobileLandscape=false;
+function mobileDimensions(){return mobileLandscape?{width:844,height:390}:{width:390,height:844}}
+function layoutMobilePreview(){
+ if(!playingGame||!mobilePreview)return;
+ const {width,height}=mobileDimensions();
+ const rect=playerStage.getBoundingClientRect();
+ const scale=Math.max(.05,Math.min(1,(rect.width-16)/width,(rect.height-16)/height));
+ playerStage.style.setProperty('--mobile-width',width+'px');
+ playerStage.style.setProperty('--mobile-height',height+'px');
+ playerStage.style.setProperty('--mobile-scale',String(scale));
+}
+function updateMobilePreview(){
+ player.classList.toggle('is-mobile-preview',mobilePreview);
+ playerMobile.setAttribute('aria-pressed',String(mobilePreview));
+ const title=mobilePreview?'Tắt giả lập mobile':'Giả lập mobile';
+ playerMobile.setAttribute('aria-label',title);playerMobile.title=title;$('#player-mobile-label').textContent=mobilePreview?'Thoát mobile':'Mobile';
+ playerRotate.hidden=!mobilePreview;
+ const rotateTitle=mobileLandscape?'Xoay dọc điện thoại':'Xoay ngang điện thoại';
+ playerRotate.setAttribute('aria-label',rotateTitle);playerRotate.title=rotateTitle;$('#player-rotate-label').textContent=mobileLandscape?'Xoay dọc':'Xoay ngang';
+ layoutMobilePreview();layoutDock();
+}
+playerMobile.addEventListener('click',()=>{if(!playingGame)return;mobilePreview=!mobilePreview;updateMobilePreview()});
+playerRotate.addEventListener('click',()=>{if(!playingGame||!mobilePreview)return;mobileLandscape=!mobileLandscape;updateMobilePreview()});
+window.addEventListener('resize',layoutMobilePreview);
+window.visualViewport?.addEventListener('resize',layoutMobilePreview);
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(layoutMobilePreview).observe(playerStage);
+
+[playerBack,playerFull,playerMobile,playerRotate].forEach(btn=>{
  btn.addEventListener('pointerdown',startDockDrag);
  btn.addEventListener('dragstart',e=>{if(player.classList.contains('is-immersive'))e.preventDefault()});
  btn.addEventListener('lostpointercapture',finishDockDrag);
@@ -558,6 +601,7 @@ if(typeof ResizeObserver!=='undefined')new ResizeObserver(layoutDock).observe(pl
 function updateFullscreen(){
  const active=!!(document.fullscreenElement && (document.fullscreenElement===player||player.contains(document.fullscreenElement)))||immersiveFallback;
  player.classList.toggle('is-immersive',active);
+ layoutMobilePreview();
  if(active)layoutDock();else{dockDrag=null;player.classList.remove('dock-pointer-active');playerDock.classList.remove('is-dragging');suppressDockClickUntil=0}
  playerBack.title=active?'Quay lại thư viện · Kéo để di chuyển':'Quay lại thư viện';
  playerFull.setAttribute('aria-pressed',String(active));
@@ -578,7 +622,7 @@ async function toggleFullscreen(){
 function openGame(game,origin){
  if(!game||playingGame)return;
  previousFocus=origin;libraryScroll=window.scrollY;
- playingGame=game;player.hidden=false;librarySurfaces.forEach(el=>el.inert=true);
+ playingGame=game;player.hidden=false;mobilePreview=false;mobileLandscape=false;updateMobilePreview();librarySurfaces.forEach(el=>el.inert=true);
  document.documentElement.classList.add('game-playing');document.body.classList.add('game-playing');
  $('#player-name').textContent=game.title;$('#player-category').textContent=game.category;$('#player-thumb').src=coverPath(game);
  $('#player-external').href=game.url;
@@ -595,7 +639,7 @@ function closeGame(){
  clearTimeout(playerLoadTimer);playerLoadTimer=null;
  if(document.fullscreenElement && (document.fullscreenElement===player||player.contains(document.fullscreenElement)) && document.exitFullscreen)document.exitFullscreen().catch(()=>{});
  if(gameFrame){gameFrame.remove();gameFrame=null} // stop audio and gameplay on return
- playingGame=null;immersiveFallback=false;
+ playingGame=null;immersiveFallback=false;mobilePreview=false;updateMobilePreview();
  player.hidden=true;playerLoading.hidden=true;playerNotice.hidden=true;
  document.documentElement.classList.remove('game-playing');document.body.classList.remove('game-playing');
  librarySurfaces.forEach(el=>el.inert=false);updateFullscreen();
