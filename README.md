@@ -19,3 +19,6 @@ Ma Sói: https://uno-sand-eta.vercel.app/?game=wolves
 
 Trang có hai chế độ hiển thị thẻ và danh sách, lưu tùy chọn trên thiết bị.
 
+
+Bộ lọc thể loại được tạo từ danh sách game hiện tại, kết hợp với tìm kiếm, yêu thích, chơi gần đây và sắp xếp.
+

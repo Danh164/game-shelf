@@ -156,6 +156,59 @@
 @media(max-width:760px){.slider-controls{gap:3px}.slide-dot{width:20px;flex:0 1 20px;min-width:14px}.slide-dot[aria-current=true]:before{width:13px}.list-view .game{min-height:0}.list-view .cover{width:clamp(100px,31%,155px);flex-basis:clamp(100px,31%,155px);aspect-ratio:auto}.list-view .body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;padding:10px 12px;gap:3px}.list-view .body h3{font-size:16px}.list-view .domain{font-size:12px;line-height:1.35}.list-view .card-actions{grid-column:1;grid-row:4;min-width:0;gap:6px;padding-top:5px;width:100%}.list-view .card-actions .play{padding:0 9px;font-size:12px;min-height:40px}.list-view .card-actions .favorite{width:40px;height:40px;flex-basis:40px}}
 @media(max-width:420px){.section-head{flex-wrap:wrap;gap:9px}.library-tools{width:100%;justify-content:space-between}.view-switch button{min-height:37px;width:auto;padding:0 9px}.view-switch button span{display:inline}.slide-dot{width:clamp(14px,4.3vw,18px);flex-basis:clamp(14px,4.3vw,18px)}.list-view .cover{flex-basis:100px;width:100px}.list-view .body{padding:8px 10px}.list-view .card-actions .play{font-size:12px}.list-view .card-actions .favorite{flex-basis:36px;width:36px}}
 @media(max-width:340px){.slider-arrow,.slider-pause{flex-basis:33px;width:33px}.view-switch button{padding:0 7px}.view-switch button span{font-size:12px}.list-view .cover{flex-basis:86px;width:86px}.list-view .card-actions .play .play-triangle{display:none}}
+
+/* Genre and sort controls share a compact toolbar; native selects work with touch and keyboard. */
+.library-tools{flex-wrap:wrap;gap:10px}
+.sort{min-width:0}.genre select{max-width:192px;min-width:0}
+.clear-filters{display:inline-flex;align-items:center;justify-content:center;background:#9bfa9f14;color:var(--accent);border:1px solid #9bfa9f35;border-radius:9px;padding:9px 15px;min-height:40px;margin:14px auto 0;font-weight:700;font-size:13px}
+.clear-filters:hover{background:#9bfa9f26}
+@media(min-width:761px) and (max-width:1100px){
+ .section-head{align-items:flex-start;flex-wrap:wrap;gap:10px}
+ .library-tools{gap:8px}.sort>span{display:none}.genre select{max-width:170px}
+}
+@media(max-width:760px){
+ .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:10px 8px;align-items:center;margin-bottom:12px}
+ .section-head .heading{grid-row:1;grid-column:1;min-width:0}
+ .heading h2{font-size:22px}
+ .library-tools{display:contents}
+ .view-switch{grid-row:1;grid-column:2;justify-self:end;max-width:100%}
+ .view-switch button{min-height:37px;width:40px;padding:0;flex:0 0 40px}
+ .view-switch button span{display:none}
+ .library-tools .genre{grid-row:2;grid-column:1;width:100%}
+ .library-tools .sort:not(.genre){grid-row:2;grid-column:2;width:100%;min-width:112px}
+ .library-tools .sort select{width:100%;max-width:none;min-height:40px;padding:10px 28px 10px 12px;font-size:13px}
+ .grid.list-view{gap:8px}
+ .list-view .game{align-items:center;gap:11px;padding:9px 10px;border-radius:13px;min-height:90px;box-shadow:none}
+ .list-view .cover{flex:0 0 clamp(82px,25vw,145px);width:clamp(82px,25vw,145px);aspect-ratio:16/10;border:1px solid #ffffff0b;border-radius:9px;align-self:center}
+ .list-view .cover-image{background-size:contain}
+ .list-view .body{padding:0;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;align-content:center;align-items:center;gap:3px 9px}
+ .list-view .category{color:#a7b4bd;font-size:11px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .list-view .body h3{font-size:16px;line-height:1.23;min-height:0;overflow-wrap:anywhere}
+ .list-view .domain{min-height:0;font-size:11px;line-height:1.35;-webkit-line-clamp:1}
+ .list-view .card-actions{grid-column:2;grid-row:1/4;display:flex;flex-direction:row;gap:6px;align-items:center;width:auto;min-width:0;padding:0;margin:0}
+ .list-view .card-actions .play,.list-view .card-actions .favorite{flex:0 0 40px;width:40px;height:40px;min-height:40px;padding:0;margin:0;border-radius:10px}
+ .list-view .card-actions .play{background:#9bfa9f1a;border-color:#9bfa9f27;color:var(--accent)}
+ .list-view .card-actions .play:hover{background:var(--accent);color:#16241a}
+ .list-view .card-actions .play .play-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .list-view .card-actions .play .play-triangle{display:block}
+ .list-view .card-actions .favorite{font-size:21px}
+}
+@media(max-width:480px){
+ .list-view .game{gap:10px;padding:7px 9px;min-height:88px}
+ .list-view .cover{flex-basis:clamp(76px,24vw,106px);width:clamp(76px,24vw,106px)}
+ .list-view .body{gap:3px 7px}
+ .list-view .card-actions{flex-direction:column;gap:4px}
+ .list-view .card-actions .play,.list-view .card-actions .favorite{flex:0 0 36px;width:40px;height:36px;min-height:36px}
+ .list-view .body h3{font-size:15px}
+}
+@media(max-width:340px){
+ .section-head .heading h2{font-size:20px}
+ .view-switch button{width:36px;flex-basis:36px}
+ .list-view .game{gap:8px;padding:7px 8px}
+ .list-view .cover{flex-basis:72px;width:72px}
+ .list-view .body h3{font-size:14px}
+ .list-view .card-actions .play,.list-view .card-actions .favorite{width:36px}
+}
 </style>
 </head>
 <body>
@@ -192,8 +245,8 @@
   </section>
   <nav class="tabs-mobile" aria-label="Thư viện trên điện thoại"><button data-filter="all" aria-pressed="true">Tất cả</button><button data-filter="favorites" aria-pressed="false">Yêu thích</button><button data-filter="recent" aria-pressed="false">Chơi gần đây</button></nav>
   <section aria-labelledby="library-title">
-    <div class="section-head"><div class="heading"><h2 id="library-title">Tất cả game</h2><p id="count" aria-live="polite">9 game</p></div><div class="library-tools"><div class="view-switch" role="group" aria-label="Kiểu hiển thị"><button type="button" data-view="grid" aria-label="Dạng thẻ" title="Dạng thẻ" aria-pressed="true"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Thẻ</span></button><button type="button" data-view="list" aria-label="Dạng danh sách" title="Dạng danh sách" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg><span>Danh sách</span></button></div><label class="sort"><span>Sắp xếp</span><select id="sort" aria-label="Sắp xếp game"><option value="default">Mặc định</option><option value="name">Tên A–Z</option><option value="recent">Chơi gần đây</option></select></label></div></div>
-    <div class="grid" id="games"></div><div class="empty" id="empty" hidden><strong id="empty-title"></strong><span id="empty-text"></span></div>
+    <div class="section-head"><div class="heading"><h2 id="library-title">Tất cả game</h2><p id="count" aria-live="polite">9 game</p></div><div class="library-tools"><div class="view-switch" role="group" aria-label="Kiểu hiển thị"><button type="button" data-view="grid" aria-label="Dạng thẻ" title="Dạng thẻ" aria-pressed="true"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Thẻ</span></button><button type="button" data-view="list" aria-label="Dạng danh sách" title="Dạng danh sách" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg><span>Danh sách</span></button></div><label class="sort genre"><span>Thể loại</span><select id="genre" aria-label="Lọc theo thể loại"><option value="all">Tất cả thể loại</option></select></label><label class="sort"><span>Sắp xếp</span><select id="sort" aria-label="Sắp xếp game"><option value="default">Mặc định</option><option value="name">Tên A–Z</option><option value="recent">Chơi gần đây</option></select></label></div></div>
+    <div class="grid" id="games"></div><div class="empty" id="empty" hidden><strong id="empty-title"></strong><span id="empty-text"></span><button type="button" id="clear-filters" class="clear-filters" hidden>Xóa bộ lọc</button></div>
   </section>
   <footer class="footer"><span>Danh Game Shelf · Danh164</span><span>Game mở trong tab mới.</span></footer>
 </main>
@@ -220,6 +273,10 @@ if(legacyFavorite){['uno-fo','meo-no','ma-soi'].forEach(id=>favorites.add(id));s
 const storedRecent=read('game-shelf-recent',{});
 let recent=storedRecent&&typeof storedRecent==='object'&&!Array.isArray(storedRecent)?storedRecent:{};
 let filter='all';
+let genre='all';
+const genres=[...new Set(games.map(g=>g.category))].sort((a,b)=>a.localeCompare(b,'vi'));
+const genreSelect=$('#genre');
+for(const name of genres){const option=document.createElement('option');option.value=name;option.textContent=name;genreSelect.append(option)}
 let view=read('game-shelf-view','grid')==='list'?'list':'grid';
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 const labels={all:'Tất cả game',favorites:'Yêu thích',recent:'Chơi gần đây'};
@@ -279,11 +336,11 @@ function render(){
  grid.classList.toggle('list-view',view==='list');
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
  const q=normalize($('#search').value.trim());
- let list=games.filter(g=>(filter==='all'||(filter==='favorites'?favorites.has(g.id):!!recent[g.id]))&&normalize(g.title+' '+g.category+' '+g.description+' '+(g.url.includes('?game=')?'':g.url)+' '+g.key).includes(q));
+ let list=games.filter(g=>(filter==='all'||(filter==='favorites'?favorites.has(g.id):!!recent[g.id]))&&(genre==='all'||g.category===genre)&&normalize(g.title+' '+g.category+' '+g.description+' '+(g.url.includes('?game=')?'':g.url)+' '+g.key).includes(q));
  const sort=$('#sort').value;
  if(sort==='name')list.sort((a,b)=>a.title.localeCompare(b.title,'vi'));
  else if(sort==='recent'||filter==='recent')list.sort((a,b)=>(recent[b.id]||0)-(recent[a.id]||0));
- const hideHero=filter!=='all'||!!q;
+ const hideHero=filter!=='all'||genre!=='all'||!!q;
  if(hero.hidden!==hideHero){hero.hidden=hideHero;sliderHover=false;sliderFocus=false;sliderTouch=false;scheduleSlide()}
  $('#library-title').textContent=labels[filter];
  $('#count').textContent=list.length+' game';
@@ -292,12 +349,14 @@ function render(){
  for(const g of list){
   const card=document.createElement('article');card.className='game';card.style.setProperty('--image','url(assets/covers/'+g.id+'.webp)');card.style.setProperty('--background',g.background);
   const isFav=favorites.has(g.id);
-  card.innerHTML='<div class="cover"><div class="cover-image" aria-hidden="true"></div><a class="cover-link" data-launch="'+g.id+'" href="'+g.url+'" target="_blank" rel="noopener noreferrer" aria-label="Chơi '+g.title+'"></a></div><div class="body"><span class="category">'+g.category+'</span><h3><a data-launch="'+g.id+'" href="'+g.url+'" target="_blank" rel="noopener noreferrer">'+g.title+'</a></h3><span class="domain">'+g.description+'</span><div class="card-actions"><a class="play" data-launch="'+g.id+'" href="'+g.url+'" target="_blank" rel="noopener noreferrer"><span class="play-triangle" aria-hidden="true"></span>Chơi ngay</a><button class="favorite" type="button" data-favorite="'+g.id+'" aria-pressed="'+isFav+'" aria-label="'+(isFav?'Bỏ yêu thích ':'Yêu thích ')+g.title+'">'+(isFav?'♥':'♡')+'</button></div></div>';
+  card.innerHTML='<div class="cover"><div class="cover-image" aria-hidden="true"></div><a class="cover-link" data-launch="'+g.id+'" href="'+g.url+'" target="_blank" rel="noopener noreferrer" aria-label="Chơi '+g.title+'"></a></div><div class="body"><span class="category">'+g.category+'</span><h3><a data-launch="'+g.id+'" href="'+g.url+'" target="_blank" rel="noopener noreferrer">'+g.title+'</a></h3><span class="domain">'+g.description+'</span><div class="card-actions"><a class="play" data-launch="'+g.id+'" href="'+g.url+'" target="_blank" rel="noopener noreferrer" aria-label="Chơi ngay '+g.title+'" title="Chơi ngay"><span class="play-triangle" aria-hidden="true"></span><span class="play-label">Chơi ngay</span></a><button class="favorite" type="button" data-favorite="'+g.id+'" aria-pressed="'+isFav+'" aria-label="'+(isFav?'Bỏ yêu thích ':'Yêu thích ')+g.title+'">'+(isFav?'♥':'♡')+'</button></div></div>';
   grid.append(card);
  }
  $('#empty').hidden=!!list.length;
- $('#empty-title').textContent=q?'Không tìm thấy game':filter==='favorites'?'Chưa có game yêu thích':'Chưa chơi game nào';
- $('#empty-text').textContent=q?'Thử tìm bằng từ khóa khác.':filter==='favorites'?'Bấm vào trái tim trên game để lưu vào đây.':'Game bạn mở sẽ xuất hiện tại đây.';
+ const filtered=!!q||genre!=='all';
+ $('#empty-title').textContent=filtered?'Không tìm thấy game':filter==='favorites'?'Chưa có game yêu thích':'Chưa chơi game nào';
+ $('#empty-text').textContent=filtered?'Thử đổi thể loại hoặc từ khóa.':filter==='favorites'?'Bấm vào trái tim trên game để lưu vào đây.':'Game bạn mở sẽ xuất hiện tại đây.';
+ $('#clear-filters').hidden=!filtered||!!list.length;
 }
 document.addEventListener('click',e=>{
  const viewButton=e.target.closest('[data-view]');
@@ -310,8 +369,11 @@ document.addEventListener('click',e=>{
  if(launch){recent[launch.dataset.launch]=Date.now();save('game-shelf-recent',recent);if(filter==='recent'||$('#sort').value==='recent')requestAnimationFrame(render)}
 });
 $('#search').addEventListener('input',render);$('#sort').addEventListener('change',render);
+genreSelect.addEventListener('change',()=>{genre=genres.includes(genreSelect.value)?genreSelect.value:'all';render()});
+$('#clear-filters').addEventListener('click',()=>{genre='all';genreSelect.value='all';$('#search').value='';render();genreSelect.focus()});
 render();
 </script>
 </body>
 </html>
+
 
