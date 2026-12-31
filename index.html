@@ -209,6 +209,35 @@
  .list-view .body h3{font-size:14px}
  .list-view .card-actions .play,.list-view .card-actions .favorite{width:36px}
 }
+
+/* Horizontal genre filters, with live counts for the current library/search. */
+.genre-tabs{display:flex;align-items:center;gap:8px;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#39414d transparent;margin:0 0 17px;padding:3px 3px 9px;scroll-padding-inline:3px}
+.genre-tab{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 12px;background:#151924;border:1px solid var(--line);border-radius:10px;color:#b3bdcc;font-weight:650;font-size:13px;line-height:1.2;white-space:nowrap;transition:background .18s,color .18s,border-color .18s}
+.genre-tab:hover{background:#202630;border-color:#ffffff25;color:#f2f3f8}
+.genre-tab:focus-visible{outline-offset:0}
+.genre-count{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:21px;padding:0 6px;border-radius:6px;background:#ffffff0d;color:#a8b2c2;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}
+.genre-tab[aria-pressed=true]{background:#9bfa9f16;border-color:#9bfa9f4d;color:var(--accent)}
+.genre-tab[aria-pressed=true] .genre-count{background:#9bfa9f25;color:var(--accent)}
+.genre-tab.is-empty:not([aria-pressed=true]){color:#8490a2}
+@media(max-width:760px){
+ .section-head{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+ .section-head .heading{flex:1 1 auto;min-width:0}
+ .section-head .heading h2{font-size:clamp(17px,4.8vw,22px);line-height:1.15}
+ .library-tools{display:flex;flex-wrap:nowrap;flex:0 0 auto;align-items:center;gap:6px;width:auto}
+ .library-tools .sort:not(.genre){width:auto;min-width:0}
+ .library-tools .sort select{width:auto;max-width:128px;min-height:41px;padding:9px 26px 9px 9px;font-size:12px}
+ .view-switch button{width:36px;flex-basis:36px;min-height:35px}
+ .genre-tabs{gap:7px;padding:3px 3px 7px;margin:0 0 12px;scrollbar-width:none}
+ .genre-tabs::-webkit-scrollbar{display:none}
+ .genre-tab{min-height:40px;padding:8px 11px;gap:6px;font-size:12px;border-radius:9px}
+ .genre-count{min-width:20px;height:20px;padding:0 5px}
+}
+@media(max-width:340px){
+ .section-head{gap:5px}
+ .library-tools{gap:4px}
+ .library-tools .sort select{max-width:105px;font-size:11px;padding-left:7px}
+ .view-switch button{width:30px;flex-basis:30px}
+}
 </style>
 </head>
 <body>
@@ -245,7 +274,8 @@
   </section>
   <nav class="tabs-mobile" aria-label="Thư viện trên điện thoại"><button data-filter="all" aria-pressed="true">Tất cả</button><button data-filter="favorites" aria-pressed="false">Yêu thích</button><button data-filter="recent" aria-pressed="false">Chơi gần đây</button></nav>
   <section aria-labelledby="library-title">
-    <div class="section-head"><div class="heading"><h2 id="library-title">Tất cả game</h2><p id="count" aria-live="polite">9 game</p></div><div class="library-tools"><div class="view-switch" role="group" aria-label="Kiểu hiển thị"><button type="button" data-view="grid" aria-label="Dạng thẻ" title="Dạng thẻ" aria-pressed="true"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Thẻ</span></button><button type="button" data-view="list" aria-label="Dạng danh sách" title="Dạng danh sách" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg><span>Danh sách</span></button></div><label class="sort genre"><span>Thể loại</span><select id="genre" aria-label="Lọc theo thể loại"><option value="all">Tất cả thể loại</option></select></label><label class="sort"><span>Sắp xếp</span><select id="sort" aria-label="Sắp xếp game"><option value="default">Mặc định</option><option value="name">Tên A–Z</option><option value="recent">Chơi gần đây</option></select></label></div></div>
+    <div class="section-head"><div class="heading"><h2 id="library-title">Tất cả game</h2><p id="count" aria-live="polite">9 game</p></div><div class="library-tools"><div class="view-switch" role="group" aria-label="Kiểu hiển thị"><button type="button" data-view="grid" aria-label="Dạng thẻ" title="Dạng thẻ" aria-pressed="true"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Thẻ</span></button><button type="button" data-view="list" aria-label="Dạng danh sách" title="Dạng danh sách" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg><span>Danh sách</span></button></div><label class="sort"><span>Sắp xếp</span><select id="sort" aria-label="Sắp xếp game"><option value="default">Mặc định</option><option value="name">Tên A–Z</option><option value="recent">Chơi gần đây</option></select></label></div></div>
+    <div class="genre-tabs" id="genre-tabs" role="group" aria-label="Lọc theo thể loại"></div>
     <div class="grid" id="games"></div><div class="empty" id="empty" hidden><strong id="empty-title"></strong><span id="empty-text"></span><button type="button" id="clear-filters" class="clear-filters" hidden>Xóa bộ lọc</button></div>
   </section>
   <footer class="footer"><span>Danh Game Shelf · Danh164</span><span>Game mở trong tab mới.</span></footer>
@@ -275,8 +305,26 @@ let recent=storedRecent&&typeof storedRecent==='object'&&!Array.isArray(storedRe
 let filter='all';
 let genre='all';
 const genres=[...new Set(games.map(g=>g.category))].sort((a,b)=>a.localeCompare(b,'vi'));
-const genreSelect=$('#genre');
-for(const name of genres){const option=document.createElement('option');option.value=name;option.textContent=name;genreSelect.append(option)}
+const genreTabs=$('#genre-tabs');
+const genreButtons=['all',...genres].map(name=>{
+ const button=document.createElement('button');
+ button.type='button';button.className='genre-tab';button.dataset.genre=name;
+ const label=document.createElement('span');label.className='genre-name';label.textContent=name==='all'?'Tất cả thể loại':name;
+ const badge=document.createElement('span');badge.className='genre-count';badge.setAttribute('aria-hidden','true');
+ button.append(label,badge);genreTabs.append(button);
+ return {name,button,badge,label:label.textContent};
+});
+function updateGenreTabs(base){
+ const counts=new Map();
+ base.forEach(g=>counts.set(g.category,(counts.get(g.category)||0)+1));
+ genreButtons.forEach(({name,button,badge,label})=>{
+  const count=name==='all'?base.length:(counts.get(name)||0);
+  badge.textContent=String(count);
+  button.setAttribute('aria-label',label+', '+count+' game');
+  button.setAttribute('aria-pressed',String(name===genre));
+  button.classList.toggle('is-empty',count===0);
+ });
+}
 let view=read('game-shelf-view','grid')==='list'?'list':'grid';
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 const labels={all:'Tất cả game',favorites:'Yêu thích',recent:'Chơi gần đây'};
@@ -336,7 +384,9 @@ function render(){
  grid.classList.toggle('list-view',view==='list');
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
  const q=normalize($('#search').value.trim());
- let list=games.filter(g=>(filter==='all'||(filter==='favorites'?favorites.has(g.id):!!recent[g.id]))&&(genre==='all'||g.category===genre)&&normalize(g.title+' '+g.category+' '+g.description+' '+(g.url.includes('?game=')?'':g.url)+' '+g.key).includes(q));
+ const base=games.filter(g=>(filter==='all'||(filter==='favorites'?favorites.has(g.id):!!recent[g.id]))&&normalize(g.title+' '+g.category+' '+g.description+' '+(g.url.includes('?game=')?'':g.url)+' '+g.key).includes(q));
+ updateGenreTabs(base);
+ let list=genre==='all'?base:base.filter(g=>g.category===genre);
  const sort=$('#sort').value;
  if(sort==='name')list.sort((a,b)=>a.title.localeCompare(b.title,'vi'));
  else if(sort==='recent'||filter==='recent')list.sort((a,b)=>(recent[b.id]||0)-(recent[a.id]||0));
@@ -359,6 +409,8 @@ function render(){
  $('#clear-filters').hidden=!filtered||!!list.length;
 }
 document.addEventListener('click',e=>{
+ const genreButton=e.target.closest('[data-genre]');
+ if(genreButton){const name=genreButton.dataset.genre;if(name==='all'||genres.includes(name)){genre=name;render()}return}
  const viewButton=e.target.closest('[data-view]');
  if(viewButton){view=viewButton.dataset.view==='list'?'list':'grid';save('game-shelf-view',view);render();return}
  const nav=e.target.closest('[data-filter]');
@@ -369,11 +421,11 @@ document.addEventListener('click',e=>{
  if(launch){recent[launch.dataset.launch]=Date.now();save('game-shelf-recent',recent);if(filter==='recent'||$('#sort').value==='recent')requestAnimationFrame(render)}
 });
 $('#search').addEventListener('input',render);$('#sort').addEventListener('change',render);
-genreSelect.addEventListener('change',()=>{genre=genres.includes(genreSelect.value)?genreSelect.value:'all';render()});
-$('#clear-filters').addEventListener('click',()=>{genre='all';genreSelect.value='all';$('#search').value='';render();genreSelect.focus()});
+$('#clear-filters').addEventListener('click',()=>{genre='all';$('#search').value='';render();genreTabs.scrollLeft=0;genreButtons[0].button.focus()});
 render();
 </script>
 </body>
 </html>
+
 
 
