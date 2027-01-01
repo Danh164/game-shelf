@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "echo Static web build - no npm install required",
+  "buildCommand": "node scripts/copy-web.mjs dist-web",
+  "outputDirectory": "dist-web"
+}

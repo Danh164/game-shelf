@@ -1,0 +1,8 @@
+{
+  "appId": "com.danh164.gameshelf",
+  "appName": "Danh Game Shelf",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0b0d13" },
+  "ios": { "backgroundColor": "#0b0d13", "contentInset": "never" },
+  "plugins": { "SystemBars": { "insetsHandling": "css", "initialViewportFitValueHint": "cover", "style": "DARK", "hidden": false, "animation": "NONE" } }
+}

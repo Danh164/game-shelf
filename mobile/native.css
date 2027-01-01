@@ -1,0 +1,44 @@
+/* Applied only in the locally bundled native app. */
+html.app-native {
+  --app-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --app-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --app-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --app-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  -webkit-text-size-adjust:100%;
+}
+.app-native body { min-width:0; }
+.app-native .sidebar { padding-top:calc(28px + var(--app-top)); padding-bottom:calc(19px + var(--app-bottom)); }
+.app-native .main { padding-top:var(--app-top); }
+.app-native .genre-sticky { top:var(--app-top); }
+.app-native .native-network { margin:12px 0 0; padding:10px 12px; color:#ffe39b; background:#3d3220; border-radius:10px; font-size:13px; }
+.app-native .game-player { --dock-safe-top:var(--app-top);--dock-safe-right:var(--app-right);--dock-safe-bottom:var(--app-bottom);--dock-safe-left:var(--app-left); }
+.app-native .player-toolbar { padding-top:max(8px,var(--app-top)); padding-left:max(8px,var(--app-left)); padding-right:max(8px,var(--app-right)); }
+.app-native .player-stage { padding:0 var(--app-right) var(--app-bottom) var(--app-left); }
+.app-native .game-player.is-immersive .player-toolbar { padding:0; }
+.app-native .game-player.is-immersive .player-stage { padding:0; }
+.app-native .hero .launch,.app-native .card-actions .play,.app-native .favorite { min-height:44px; }
+.app-native .search input { font-size:16px; }
+.app-native button,.app-native a { -webkit-touch-callout:none; }
+@media(max-width:1024px) {
+ .app-native .sidebar { display:none; }
+ .app-native .main { margin:0; max-width:none; padding:var(--app-top) max(14px,var(--app-right)) calc(90px + var(--app-bottom)) max(14px,var(--app-left)); }
+ .app-native .topbar { min-height:64px; height:auto; padding:10px 0; flex-wrap:wrap; gap:10px; }
+ .app-native .mobile-brand { display:flex; font-size:19px; }
+ .app-native .breadcrumb { display:none; }
+ .app-native .tabs-mobile { position:fixed; bottom:0; left:0; right:0; z-index:20; margin:0; padding:7px max(8px,var(--app-right)) calc(7px + var(--app-bottom)) max(8px,var(--app-left)); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; background:#10141bef; border-top:1px solid #ffffff16; backdrop-filter:blur(16px); }
+ .app-native .tabs-mobile button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:48px; padding:5px 3px; font-size:11px; white-space:nowrap; border:0; border-radius:9px; background:none; }
+ .app-native .tabs-mobile button svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+ .app-native .tabs-mobile button[aria-pressed=true] { color:var(--accent);background:#9bfa9f10; }
+ .app-native .genre-sticky { margin-inline:0; padding-inline:0; padding-top:5px; }
+ .app-native .footer { padding-bottom:3px; }
+}
+@media(max-width:480px) {
+ .app-native .search { flex:1 0 100%; max-width:none; }
+ .app-native .hero { margin-top:12px; }
+ .app-native .player-toolbar { gap:4px; }
+}
+@media(max-height:430px) and (orientation:landscape) {
+ .app-native .tabs-mobile { padding-top:3px; }
+ .app-native .tabs-mobile button { min-height:44px; flex-direction:row; gap:6px; }
+ .app-native .main { padding-bottom:calc(65px + var(--app-bottom)); }
+}
